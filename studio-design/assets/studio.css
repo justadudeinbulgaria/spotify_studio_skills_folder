@@ -1,0 +1,1337 @@
+/* ============================================================
+   Studio design language — drop-in stylesheet
+   Inline this into a <style> tag for single-file artifacts.
+   Canvas: #f5f5f5 · Cards: white, r16, soft down-right shadow
+   Accent: mint #19e68c (status/focus only) · CTAs: glossy black
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9f9f9;
+  --bg-press: #e2e2e2;
+  --bg-tinted: rgba(0, 0, 0, 0.08);
+  --bg-tinted-hover: rgba(0, 0, 0, 0.12);
+
+  /* Text */
+  --text-primary: #121212;
+  --text-secondary: #656565;
+  --text-tertiary: #818181;
+  --text-disabled: rgba(18, 18, 18, 0.35);
+
+  /* Lines */
+  --border: #dedede;
+  --hairline: rgba(18, 18, 18, 0.08);
+  --border-strong: rgba(18, 18, 18, 0.16);
+
+  /* Accent & semantic */
+  --accent: #19e68c;
+  --accent-tint: rgba(25, 230, 140, 0.16);
+  --link: #159542;
+  --success-text: #107434;
+  --danger: #e91429;
+  --danger-text: #c91123;
+  --warning: #bf6d00;
+  --warning-text: #955500;
+  --info: #0d72ea;
+  --link-underline: rgba(21, 149, 66, 0.5);
+  --scrim: rgba(101, 101, 101, 0.2);
+
+  /* Component tones (flip under .theme-dark) */
+  --code-bg: rgba(0, 0, 0, 0.07);
+  --scrollbar-thumb: #c6c6c6;
+  --skeleton-lo: rgba(18, 18, 18, 0.06);
+  --skeleton-hi: rgba(18, 18, 18, 0.12);
+  --shimmer-lo: rgba(18, 18, 18, 0.24);
+  --shimmer-mid: rgba(18, 18, 18, 0.7);
+  --shimmer-hi: rgba(18, 18, 18, 0.92);
+  --spinner-track: rgba(18, 18, 18, 0.14);
+  --spinner-edge: #121212;
+
+  /* Shadows (light from top-left → cast down-right) */
+  --shadow-card: 0 0 4px rgba(0, 0, 0, 0.04), 8px 18px 20px -12px rgba(0, 0, 0, 0.16);
+  --shadow-card-hover: 0 0 4px rgba(0, 0, 0, 0.05), 8px 22px 24px -12px rgba(0, 0, 0, 0.17);
+  --shadow-modal: 0 0 4px rgba(0, 0, 0, 0.04), 8px 18px 20px 0 rgba(0, 0, 0, 0.16);
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-cta: 0 21px 20px -17px rgba(0, 0, 0, 0.45);
+  --shadow-cta-hover: 0 21px 20px -17px rgba(0, 0, 0, 0.8);
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-menu: 12px;
+  --radius-inner: 8px;
+  --radius-small: 6px;
+  --radius-chip: 4px;
+  --radius-pill: 999px;
+
+  /* Type — "Instrument Sans" (variable: wdth 75–100, wght 400–700) gives titles
+     the condensed Studio cut via font-stretch. Artifacts that can load web fonts
+     include: <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+     Offline it degrades cleanly to system-ui. */
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --ease-productive: cubic-bezier(0.3, 0, 0, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+  --dur-slow: 400ms;
+}
+
+/* Dark variant — OPT-IN only: add class="theme-dark" to <html> when the user
+   asks for dark; light is Studio's default. Derived from Studio's own dark
+   surfaces (#1f1f1f popup, #282828 menus) + Spotify's dark tokens; mint stays. */
+.theme-dark {
+  --bg-canvas: #121212;
+  --bg-card: #1f1f1f;
+  --bg-card-hover: #242424;
+  --bg-press: #2a2a2a;
+  --bg-tinted: rgba(255, 255, 255, 0.09);
+  --bg-tinted-hover: rgba(255, 255, 255, 0.14);
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #8a8a8a;
+  --text-disabled: rgba(255, 255, 255, 0.35);
+  --border: #292929;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --link: #19e68c;
+  --link-underline: rgba(25, 230, 140, 0.5);
+  --success-text: #19e68c;
+  --danger-text: #f96057;
+  --warning-text: #f1c153;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 0 4px rgba(0, 0, 0, 0.3), 8px 18px 20px -12px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 0 4px rgba(0, 0, 0, 0.35), 8px 22px 24px -12px rgba(0, 0, 0, 0.62);
+  --shadow-modal: 0 0 4px rgba(0, 0, 0, 0.3), 8px 18px 20px 0 rgba(0, 0, 0, 0.6);
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: #3e3e3e;
+  --skeleton-lo: rgba(255, 255, 255, 0.06);
+  --skeleton-hi: rgba(255, 255, 255, 0.12);
+  --shimmer-lo: rgba(255, 255, 255, 0.24);
+  --shimmer-mid: rgba(255, 255, 255, 0.7);
+  --shimmer-hi: rgba(255, 255, 255, 0.92);
+  --spinner-track: rgba(255, 255, 255, 0.18);
+  --spinner-edge: #ffffff;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip; /* backstop only — horizontal overflow is a layout bug to fix */
+}
+
+h1 {
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700; /* Instrument Sans caps at 700 — avoid faux-bold 800 */
+  font-stretch: 96%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  font-stretch: 96%;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 24px 0 8px;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  transition: text-decoration-color var(--dur-fast) ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.85em;
+  background: var(--code-bg);
+  border-radius: var(--radius-chip);
+  padding: 2px 4px;
+}
+
+pre {
+  font-size: 0.85em;
+  background: var(--code-bg);
+  border-radius: var(--radius-inner);
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+th,
+td {
+  text-align: start;
+  padding: 6px 10px;
+}
+
+th {
+  font-weight: 600;
+  border-bottom: 1px solid var(--hairline);
+}
+
+::selection {
+  background: rgba(25, 230, 140, 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Thin, trackless scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  max-width: 780px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+/* Standalone pages: wide canvas + 12-col grid (chat-adjacent stays .container) */
+.container-wide {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5vw, 48px);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; }
+.col-7 { grid-column: span 7; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: 1 / -1; }
+.start-2 { grid-column-start: 2; }
+.start-3 { grid-column-start: 3; }
+.start-5 { grid-column-start: 5; }
+.start-7 { grid-column-start: 7; }
+
+/* Split section: header rail + content; .flip swaps sides */
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(180px, 4fr) 8fr;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.section-split.flip > :first-child {
+  order: 2;
+}
+
+/* Text never runs wide, even on a wide canvas */
+.prose-max {
+  max-width: 640px;
+}
+
+/* One constant gap between page sections — put .flow on <main> */
+.flow > * + * {
+  margin-block-start: 72px;
+}
+
+@media (max-width: 900px) {
+  .grid-12 > *,
+  .col-4, .col-5, .col-6, .col-7, .col-8 {
+    grid-column: 1 / -1;
+  }
+
+  .section-split {
+    grid-template-columns: 1fr;
+  }
+
+  .section-split.flip > :first-child {
+    order: 0;
+  }
+}
+
+/* Small screens get generous edge padding — cramped mobile reads broken */
+@media (max-width: 520px) {
+  .container,
+  .container-wide {
+    padding-inline: 20px;
+  }
+
+  .flow > * + * {
+    margin-block-start: 48px;
+  }
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* ---------- Surfaces ---------- */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+}
+
+.card-interactive {
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease-out,
+    transform var(--dur-fast) ease-out;
+}
+
+.card-interactive:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(18, 18, 18, 0.1);
+}
+
+.card-lift:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-muted {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+  min-height: 56px;
+  padding: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 48px;
+  padding: 8px 24px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-primary);
+  transition:
+    transform 0.3s ease-out,
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow 0.3s ease-out;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition-duration: 80ms; /* press snaps; release eases back at full duration */
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: 4px 16px;
+  font-size: 14px;
+}
+
+/* Hero CTA: glossy black pill with a deep soft shadow */
+.btn-black {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  box-shadow: var(--shadow-cta);
+}
+
+.btn-black::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.btn-black:hover {
+  background: #141414;
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.btn-black:hover::after {
+  opacity: 0.5;
+}
+
+.btn-black:active {
+  background: #343434;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(18, 18, 18, 0.24);
+  background: rgba(18, 18, 18, 0.04);
+}
+
+.btn-tertiary {
+  color: var(--text-secondary);
+}
+
+.btn-tertiary:hover {
+  color: var(--text-primary);
+  transform: none;
+}
+
+.btn-tertiary:active {
+  opacity: 0.7;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+}
+
+.btn-icon:hover {
+  background: var(--bg-tinted);
+  color: var(--text-primary);
+  transform: none;
+}
+
+/* ---------- Forms ---------- */
+
+.input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: 10px 12px;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  cursor: pointer;
+  margin: 0;
+  flex: none;
+  transition: background var(--dur-fast) ease;
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate var(--dur-fast) ease;
+}
+
+.toggle:checked {
+  background: var(--accent);
+}
+
+.toggle:checked::before {
+  translate: 12px 0;
+}
+
+.toggle:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-tinted);
+  color: var(--text-secondary);
+  border-radius: var(--radius-chip);
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  border-radius: var(--radius-chip);
+  padding: 3px 6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(18, 18, 18, 0.08);
+}
+
+/* ---------- Status ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 17px;
+  padding: 2px 5px;
+  border-radius: var(--radius-chip);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-running {
+  background: var(--accent);
+  color: #121212;
+}
+
+.badge-success {
+  background: #d6fbea;
+  background: color-mix(in srgb, var(--accent) 18%, white);
+  color: #0e7e4d;
+  color: color-mix(in srgb, var(--accent) 55%, black);
+}
+
+.badge-warning {
+  background: rgba(255, 210, 11, 0.3);
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.badge-neutral {
+  background: #121212;
+  color: #fff;
+}
+
+.badge-inactive {
+  background: #e6e6e6;
+  color: #121212;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid rgba(25, 230, 140, 0.6);
+}
+
+.dot-off {
+  background: var(--text-secondary);
+  border-color: rgba(101, 101, 101, 0.35);
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--spinner-track);
+  border-top-color: var(--spinner-edge);
+  animation: spin 1.2s linear infinite;
+}
+
+.spinner-accent {
+  border-color: rgba(25, 230, 140, 0.28);
+  border-top-color: var(--accent);
+}
+
+/* ---------- Overlays ---------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scrim);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  animation: fade-in 200ms ease-out;
+}
+
+.scrim[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  width: min(520px, calc(100vw - 66px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  padding: clamp(24px, 4vh, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 32px);
+  box-shadow: var(--shadow-modal);
+  animation: scale-in 200ms ease-out;
+}
+
+.menu {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-menu);
+  box-shadow: var(--shadow-menu);
+  padding: 4px;
+  min-width: 220px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--bg-canvas);
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 12px;
+}
+
+/* ---------- Loading ---------- */
+
+.skeleton {
+  border-radius: var(--radius-small);
+  min-height: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-lo) 25%,
+    var(--skeleton-hi) 50%,
+    var(--skeleton-lo) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  color: transparent;
+  user-select: none;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+}
+
+/* Gradient sweeping through gray text — Studio's "working…" state */
+.shimmer-text {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-lo) 0%,
+    var(--shimmer-mid) 40%,
+    var(--shimmer-hi) 50%,
+    var(--shimmer-mid) 60%,
+    var(--shimmer-lo) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 2s linear infinite;
+}
+
+/* ---------- Information design ---------- */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  padding-block: 4px;
+}
+
+.bar {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--skeleton-lo);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--text-primary);
+}
+
+.bar-fill-accent {
+  background: var(--accent);
+}
+
+.bar-value {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pips {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--skeleton-hi);
+}
+
+.pip-on {
+  background: var(--text-primary);
+}
+
+.pip-accent {
+  background: var(--accent);
+}
+
+.ring-wrap {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--text-primary) calc(var(--value, 0) * 1%), var(--skeleton-lo) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+
+.ring-accent {
+  background: conic-gradient(var(--accent) calc(var(--value, 0) * 1%), var(--skeleton-lo) 0);
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  position: relative;
+  padding-inline-start: 24px;
+  padding-block: 6px;
+  font-size: 14px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: 8.5px;
+  top: 25px;
+  bottom: -9px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item:last-child::after {
+  display: none;
+}
+
+.spark {
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.heat {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.heat-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: var(--v, 0.15);
+}
+
+/* ---------- Expressive layer (one or two moments per page) ---------- */
+
+/* Display type tier — landing/editorial heroes only; app UIs stay at 32px */
+.display {
+  font-family: var(--font-title);
+  font-size: clamp(40px, 8vw, 88px);
+  font-weight: 700;
+  font-stretch: 96%;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Giant background numeral at ~8% ink — section markers, checkerboard cells */
+.ghost-num {
+  font-size: clamp(64px, 12vw, 128px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--hairline);
+  user-select: none;
+}
+
+/* Small vertical caption for side rails */
+.rail-label {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Aurora field — blurred pastel blobs behind content, in place of imagery */
+.aurora {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora > :not(.blob) {
+  position: relative;
+  z-index: 1;
+}
+
+.blob {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.blob-mint { background: #b7f0d8; }
+.blob-sky { background: #c9d9f5; }
+.blob-peach { background: #f5d9c9; }
+.blob-pink { background: #f0cfe4; }
+
+/* Gradient capsule as stand-in artwork (tracks, mixes, abstract items) */
+.art-pill {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-pill);
+}
+
+.art-pill-1 { background: radial-gradient(120% 160% at 20% 30%, #e8a06c 0%, #b97fd4 55%, #5e7ce8 100%); }
+.art-pill-2 { background: radial-gradient(120% 160% at 30% 20%, #f7e3da 0%, #f0a8b8 60%, #e37e9e 100%); }
+.art-pill-3 { background: radial-gradient(120% 160% at 25% 30%, #f2dd88 0%, #d9b56e 55%, #8a7bb8 100%); }
+.art-pill-4 { background: radial-gradient(120% 160% at 20% 25%, #a8ecd0 0%, #8fd4dc 55%, #7fa8e8 100%); }
+
+/* Frosted glass — ONLY over an aurora/gradient/image field, never flat gray */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), var(--shadow-card);
+}
+
+.theme-dark .glass {
+  background: rgba(31, 31, 31, 0.55);
+  box-shadow: var(--shadow-card);
+}
+
+/* Mini column chart — heights via inline --v (0–100) */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 96px;
+}
+
+.chart-col {
+  flex: 1;
+  height: calc(var(--v, 0) * 1%);
+  min-height: 4px;
+  border-radius: 4px;
+  background: var(--skeleton-hi);
+}
+
+.chart-col-accent {
+  background: var(--accent);
+}
+
+/* Hairline stat-cell grid */
+.cell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+
+.cell {
+  background: var(--bg-card);
+  padding: 10px 12px;
+}
+
+/* ---------- Open kit — no box, straight on the canvas ---------- */
+
+/* Row of big stats separated by hairlines, not boxes */
+.stat-band {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stat-band > * {
+  flex: 1 1 0;
+  min-width: 120px;
+  padding-block: 8px;
+}
+
+.stat-band > * + * {
+  border-inline-start: 1px solid var(--hairline);
+  padding-inline-start: 24px;
+}
+
+/* One dominating number, display-sized, open on the canvas */
+.stat-hero-value {
+  font-size: clamp(48px, 9vw, 80px);
+  font-weight: 700;
+  font-stretch: 96%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial index list — bold rows on hairline rules (catalogs, rankings) */
+.index-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.index-rank {
+  min-width: 28px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.index-meta {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Label/value spec list (dl > dt + dd), hairline rows, no box */
+.spec {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  margin: 0;
+}
+
+.spec > dt,
+.spec > dd {
+  margin: 0;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.spec > dt {
+  color: var(--text-secondary);
+}
+
+/* Open chart: hairline baseline + a labels row under the columns */
+.chart-open {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.chart-axis {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chart-axis > * {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Broken-grid moves — at most one per page */
+.tilt-l { rotate: -2deg; }
+.tilt-r { rotate: 2deg; }
+
+.fan {
+  display: flex;
+  justify-content: center;
+}
+
+.fan > * {
+  position: relative;
+  margin-inline: -12px;
+  transition: rotate 200ms var(--ease-soft), translate 200ms var(--ease-soft), scale 200ms var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fan > *:hover {
+    rotate: 0deg !important;
+    translate: 0 -8px !important;
+    scale: 1.04;
+    z-index: 1;
+  }
+}
+
+.fan > *:nth-child(odd) { rotate: -4deg; translate: 0 6px; }
+.fan > *:nth-child(even) { rotate: 4deg; translate: 0 -2px; }
+.fan > *:first-child { rotate: -8deg; translate: 0 14px; }
+.fan > *:last-child { rotate: 8deg; translate: 0 14px; }
+
+/* ---------- Motion ---------- */
+
+.animate-in {
+  animation: slide-in 250ms ease-out both;
+}
+
+/* Children fade + rise in sequence (first 8) — put .stagger on the container */
+.stagger > * {
+  animation: slide-in 250ms ease-out both;
+}
+
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 250ms; }
+.stagger > *:nth-child(7) { animation-delay: 300ms; }
+.stagger > *:nth-child(8) { animation-delay: 350ms; }
+
+/* Aurora blobs drift slowly by default — the page breathes on its own */
+.aurora .blob {
+  animation: drift 16s var(--ease-in-out) infinite alternate;
+}
+
+.aurora .blob:nth-child(2) {
+  animation-duration: 21s;
+  animation-delay: -7s;
+}
+
+.aurora .blob:nth-child(3) {
+  animation-duration: 26s;
+  animation-delay: -13s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(28px, -20px) scale(1.1); }
+}
+
+/* Slow pan for gradient fills (capsules, gradient-clipped text) */
+.gradient-pan {
+  background-size: 170% 170%;
+  animation: gradient-pan 12s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes gradient-pan {
+  from { background-position: 0% 30%; }
+  to { background-position: 100% 70%; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes shimmer-sweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Dark theme component inversions ----------
+   Dark separates surfaces by TONE and shadow — never white outlines,
+   never gradient washes. Flat #121212 / #1f1f1f / #2a2a2a layers. */
+
+.theme-dark .blob {
+  display: none;
+}
+
+.theme-dark .art-pill {
+  background: #242424;
+}
+
+.theme-dark .gradient-pan {
+  animation: none;
+}
+
+.theme-dark .btn-black {
+  background: #fff;
+  color: #121212;
+}
+
+.theme-dark .btn-black:hover {
+  background: #f2f2f2;
+}
+
+.theme-dark .btn-black:active {
+  background: #dedede;
+}
+
+.theme-dark .btn-black::after {
+  opacity: 0; /* the white sheen reads as haze on a white button */
+}
+
+.theme-dark .badge-neutral {
+  background: #fff;
+  color: #121212;
+}
+
+.theme-dark .badge-success {
+  background: rgba(25, 230, 140, 0.18);
+  color: #57eaa9;
+}
+
+.theme-dark .badge-warning {
+  background: rgba(255, 210, 11, 0.2);
+  color: #f1c153;
+}
+
+.theme-dark .kbd {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Touch devices fire :hover on tap — suppress hover motion there */
+@media (hover: none) {
+  .btn:hover {
+    transform: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

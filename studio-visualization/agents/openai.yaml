@@ -1,0 +1,4 @@
+interface:
+  display_name: "Studio Visualization"
+  short_description: "Design Studio-native charts and diagrams."
+  default_prompt: "Create a Studio-native visualization from this data."

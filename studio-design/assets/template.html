@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio design — template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+<!--
+  TEMPLATE ONLY: this file links ./studio.css (its sibling) so the preview
+  works and the stylesheet exists exactly once in the skill.
+  A REAL ARTIFACT MUST NOT DO THIS — shipped artifacts are single-file and
+  offline-capable: inline the full contents of studio.css into a <style>
+  tag instead of linking it (see SKILL.md, Build step 1).
+-->
+<link rel="stylesheet" href="./studio.css" />
+<style>
+  /* Demo-page layout only — components come from the embedded stylesheet above */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 16px 4px;
+  }
+  .page-header strong {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  main > section {
+    margin-block: 24px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .fine {
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 8px;
+  }
+  /* Featured card with the ambient artwork glow */
+  .glow-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 24px;
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -90%;
+    background: linear-gradient(140deg, #19e68c, #0e804e 45%, #334fcd);
+    filter: blur(55px) saturate(1.4);
+    opacity: 0.55;
+  }
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.3));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    border-radius: inherit;
+  }
+  .glow-card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .glow-card h3 {
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .glow-card .glow-meta {
+    color: rgba(0, 0, 0, 0.7);
+  }
+  .theme-dark .glow-card::after {
+    background: linear-gradient(to bottom, rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.35));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .theme-dark .glow-card .glow-meta {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .skeleton-stack {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .skeleton-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+  <header class="container page-header">
+    <span class="dot" aria-hidden="true"></span>
+    <strong>Studio</strong>
+    <span class="chip">Research preview</span>
+    <button class="btn btn-icon" id="theme-toggle" aria-pressed="false" title="Toggle dark mode" style="margin-inline-start: auto;">◐</button>
+  </header>
+
+  <main class="container">
+    <section class="card animate-in">
+      <h1>A quiet little canvas</h1>
+      <p style="color: var(--text-secondary); max-width: 400px;">
+        Gray canvas, white cards, one mint accent, and a shadow that always
+        falls down and to the right. This template shows the whole language.
+      </p>
+      <div class="row" style="margin-top: 16px;">
+        <button class="btn btn-black">Get started</button>
+        <button class="btn btn-secondary">Learn more</button>
+        <button class="btn btn-tertiary">Not now</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top: 0;">Status language</h3>
+      <div class="row">
+        <span class="badge badge-running">Running</span>
+        <span class="badge badge-success">Done</span>
+        <span class="badge badge-warning">Needs attention</span>
+        <span class="badge badge-neutral">New</span>
+        <span class="badge badge-inactive">Paused</span>
+        <span class="spinner" role="status" aria-label="Loading"></span>
+        <span class="spinner spinner-accent" aria-hidden="true"></span>
+      </div>
+      <p style="margin-top: 12px;"><span class="shimmer-text">Generating your page…</span></p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top: 0;">Form</h3>
+      <label class="field-label" for="name">Project name</label>
+      <input class="input" id="name" placeholder="My little app" />
+      <div style="height: 12px;"></div>
+      <label class="field-label" for="notes">Notes</label>
+      <textarea class="input" id="notes" placeholder="What should it do?"></textarea>
+      <div class="toggle-row">
+        <div>
+          <div style="font-size: 14px; font-weight: 600;">Publish when ready</div>
+          <div class="meta">Press <span class="kbd">⌘</span> <span class="kbd">Enter</span> to save</div>
+        </div>
+        <input type="checkbox" class="toggle" checked aria-label="Publish when ready" />
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card card-interactive card-lift">
+        <h3 style="margin-top: 0;">Interactive card</h3>
+        <p class="meta">Hovers, lifts a little, deepens its shadow.</p>
+      </div>
+      <div class="card card-muted">
+        <h3 style="margin-top: 0;">Muted card</h3>
+        <p class="meta">Done, archived, or secondary. No shadow.</p>
+      </div>
+      <div class="card glow-card card-interactive card-lift">
+        <h3>Ambient glow</h3>
+        <p class="meta glow-meta">Artwork blurred behind a veil.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top: 0;">Loading</h3>
+      <div class="skeleton-stack">
+        <div class="skeleton skeleton-circle" style="width: 40px; height: 40px;"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton" style="width: 60%;"></div>
+          <div class="skeleton" style="width: 40%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Open kit — no boxes</h2>
+      <div class="stat-band">
+        <div class="stat"><span class="stat-value">94h</span><span class="stat-label">Listening time</span></div>
+        <div class="stat"><span class="stat-value">312</span><span class="stat-label">Tracks</span></div>
+        <div class="stat"><span class="stat-value">28</span><span class="stat-label">Artists</span></div>
+      </div>
+      <div class="index-row" style="margin-top: 16px;"><span class="index-rank">01</span><span class="index-title">Bring Me The Horizon</span><span class="index-meta">41h</span></div>
+      <div class="index-row"><span class="index-rank">02</span><span class="index-title">Hans Zimmer</span><span class="index-meta">29h</span></div>
+      <div class="index-row"><span class="index-rank">03</span><span class="index-title">M83</span><span class="index-meta">17h</span></div>
+      <div style="margin-top: 16px;">
+        <div class="bar-row"><span>Metalcore</span><span class="bar"><span class="bar-fill bar-fill-accent" style="width: 86%"></span></span><span class="bar-value">41h</span></div>
+        <div class="bar-row"><span>Cinematic</span><span class="bar"><span class="bar-fill" style="width: 62%"></span></span><span class="bar-value">29h</span></div>
+        <div class="bar-row"><span>Electronic</span><span class="bar"><span class="bar-fill" style="width: 38%"></span></span><span class="bar-value">17h</span></div>
+      </div>
+      <div class="chart chart-open" style="margin-top: 20px;">
+        <span class="chart-col" style="--v: 30"></span>
+        <span class="chart-col" style="--v: 45"></span>
+        <span class="chart-col" style="--v: 38"></span>
+        <span class="chart-col chart-col-accent" style="--v: 88"></span>
+        <span class="chart-col" style="--v: 52"></span>
+        <span class="chart-col" style="--v: 24"></span>
+        <span class="chart-col" style="--v: 41"></span>
+      </div>
+      <div class="chart-axis"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="row" style="margin-top: 20px;">
+        <span class="ring-wrap"><span class="ring ring-accent" style="--value: 68"></span><span class="ring-label">68%</span></span>
+        <span class="pips"><span class="pip pip-on"></span><span class="pip pip-on"></span><span class="pip pip-on"></span><span class="pip"></span></span>
+        <span class="heat"><span class="heat-cell" style="--v: .15"></span><span class="heat-cell" style="--v: .35"></span><span class="heat-cell" style="--v: .8"></span><span class="heat-cell" style="--v: 1"></span><span class="heat-cell" style="--v: .5"></span></span>
+      </div>
+      <p style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em; max-width: 480px;">You live between <span style="box-shadow: inset 0 -2px 0 var(--accent);">two extremes</span> — and both of them are loud.</p>
+    </section>
+
+    <section>
+      <h2>Art capsules, fanned</h2>
+      <div class="fan" style="padding-block: 16px;">
+        <span class="art-pill art-pill-1" style="width: 130px; aspect-ratio: 4/3;"></span>
+        <span class="art-pill art-pill-2" style="width: 130px; aspect-ratio: 4/3;"></span>
+        <span class="art-pill art-pill-4" style="width: 130px; aspect-ratio: 4/3;"></span>
+        <span class="art-pill art-pill-3" style="width: 130px; aspect-ratio: 4/3;"></span>
+      </div>
+    </section>
+
+    <section class="row" style="align-items: flex-start;">
+      <nav class="menu" aria-label="Example menu">
+        <button class="menu-item">Open</button>
+        <button class="menu-item">Duplicate</button>
+        <div class="menu-divider" role="separator"></div>
+        <button class="menu-item" style="color: var(--danger-text);">Delete</button>
+      </nav>
+      <div class="empty" style="flex: 1; min-height: 132px;">Nothing here yet</div>
+    </section>
+
+    <section class="row">
+      <button class="btn btn-sm btn-secondary" id="open-modal">Open a modal</button>
+      <a href="#top">This is a link</a>
+    </section>
+
+    <footer style="padding-block: 24px;">
+      <p class="fine">Made with Studio · everything on a 4px grid</p>
+    </footer>
+  </main>
+
+  <div class="scrim" id="demo-scrim" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title" style="margin: 0;">Allow this?</h2>
+      <p style="margin: 0; color: var(--text-secondary);">
+        Modals sit on a blurred gray scrim. The blur is instant; only the card
+        scales in. Actions live bottom-right: quiet dismiss, black confirm.
+      </p>
+      <div class="row" style="justify-content: flex-end;">
+        <button class="btn btn-tertiary" id="close-modal">Not now</button>
+        <button class="btn btn-black" id="confirm-modal">Allow</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scrim = document.getElementById("demo-scrim");
+    document.getElementById("open-modal").addEventListener("click", () => {
+      scrim.hidden = false;
+    });
+    for (const id of ["close-modal", "confirm-modal"]) {
+      document.getElementById(id).addEventListener("click", () => {
+        scrim.hidden = true;
+      });
+    }
+    scrim.addEventListener("click", (e) => {
+      if (e.target === scrim) scrim.hidden = true;
+    });
+    document.getElementById("theme-toggle").addEventListener("click", (e) => {
+      const dark = document.documentElement.classList.toggle("theme-dark");
+      e.currentTarget.setAttribute("aria-pressed", String(dark));
+    });
+  </script>
+</body>
+</html>

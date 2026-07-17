@@ -1,0 +1,239 @@
+{
+  "skills": [
+    "agent-personalisation",
+    "browser-control",
+    "compass",
+    "cross-domain",
+    "garden-companion",
+    "generate-image",
+    "gmail",
+    "google-calendar",
+    "message-classification",
+    "onboarding",
+    "permissions",
+    "podcast-audio",
+    "podcast-creation",
+    "podcast-scriptwriting",
+    "rabbit-hole",
+    "recommend",
+    "skill-discovery",
+    "spotify-devices",
+    "spotify-history",
+    "spotify-library",
+    "spotify-playback",
+    "spotify-playlist",
+    "spotify-taste",
+    "studio-design",
+    "studio-visualization",
+    "tool-use",
+    "weather-forecast",
+    "weekender"
+  ],
+  "routing": {
+    "garden-companion": {
+      "triggers": [
+        "garden podcast",
+        "gardening podcast",
+        "garden jobs",
+        "what should I do in my garden this week",
+        "garden companion",
+        "weekly garden guide",
+        "help with my garden",
+        "plan my gardening",
+        "yard work",
+        "help with my yard",
+        "what should I do in my yard this week",
+        "backyard podcast",
+        "lawn care podcast",
+        "landscaping podcast"
+      ]
+    },
+    "recommend": {
+      "triggers": [
+        "recommend music",
+        "make a playlist",
+        "create a playlist",
+        "suggest songs",
+        "what should I listen to",
+        "music for"
+      ]
+    },
+    "cross-domain": {
+      "triggers": [
+        "recommend a movie",
+        "movie recommendation",
+        "recommend a film",
+        "tv show recommendation",
+        "find a restaurant",
+        "restaurant recommendation",
+        "recommend a book",
+        "book recommendation",
+        "recommend a game",
+        "game recommendation",
+        "what to watch",
+        "what to read",
+        "what to play",
+        "where to eat"
+      ]
+    },
+    "google-calendar": {
+      "triggers": [
+        "my calendar",
+        "my schedule",
+        "meetings today",
+        "next meeting",
+        "calendar events",
+        "connect Google Calendar"
+      ]
+    },
+    "gmail": {
+      "triggers": [
+        "my Gmail",
+        "my email",
+        "search my inbox",
+        "read my email",
+        "find an email",
+        "connect Gmail"
+      ]
+    },
+    "podcast-creation": {
+      "triggers": [
+        "make a podcast",
+        "create a podcast",
+        "new podcast",
+        "new show",
+        "make an episode",
+        "create an episode",
+        "podcast about",
+        "podcast episode",
+        "make a show",
+        "record a podcast",
+        "start a podcast"
+      ]
+    },
+    "compass": {
+      "triggers": [
+        "travel guide",
+        "destination guide",
+        "city guide",
+        "audio guide",
+        "compass",
+        "travel audio",
+        "neighborhood guide",
+        "plan my trip",
+        "plan my trip to",
+        "audio travel guide",
+        "make me an audio travel guide"
+      ]
+    },
+    "weather-forecast": {
+      "triggers": [
+        "weather",
+        "forecast",
+        "temperature",
+        "will it rain",
+        "will it snow",
+        "how hot is it",
+        "how cold is it"
+      ]
+    },
+    "rabbit-hole": {
+      "triggers": [
+        "deep dive",
+        "teach me about",
+        "rabbit hole",
+        "go deep on",
+        "deep dive on"
+      ]
+    },
+    "weekender": {
+      "triggers": [
+        "weekender",
+        "end of week",
+        "weekend episode",
+        "friday episode",
+        "weekend preview"
+      ]
+    },
+    "spotify-library": {
+      "triggers": [
+        "save to library",
+        "add to library",
+        "remove from library",
+        "my saved",
+        "my library",
+        "saved albums",
+        "saved songs",
+        "saved artists",
+        "saved playlists",
+        "what's in my library",
+        "library",
+        "like this",
+        "unlike",
+        "unsave",
+        "playlists",
+        "my playlists",
+        "my albums",
+        "my artists",
+        "my shows",
+        "my audiobooks",
+        "organize",
+        "tidy",
+        "folders"
+      ]
+    },
+    "spotify-playlist": {
+      "triggers": [
+        "edit playlist",
+        "reorder playlist",
+        "sort playlist",
+        "reverse playlist",
+        "shuffle playlist",
+        "filter playlist",
+        "remove tracks from playlist"
+      ]
+    },
+    "studio-visualization": {
+      "triggers": [
+        "visualize data",
+        "visualise data",
+        "make a chart",
+        "interactive chart",
+        "data visualization",
+        "data visualisation",
+        "make a graph",
+        "dashboard",
+        "diagram",
+        "map",
+        "world map",
+        "geographic map",
+        "locator map",
+        "timeline chart",
+        "data timeline",
+        "infographic"
+      ]
+    },
+    "studio-design": {
+      "triggers": [
+        "build a website",
+        "make a website",
+        "create a website",
+        "build an app",
+        "make an app",
+        "create an app",
+        "web app",
+        "webpage",
+        "web page",
+        "landing page",
+        "build a dashboard",
+        "make a dashboard",
+        "build a game",
+        "make a game",
+        "html page",
+        "build a tool",
+        "make a tool",
+        "user interface"
+      ]
+    }
+  }
+}
